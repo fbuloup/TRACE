@@ -37,3 +37,14 @@ Products are written to `TRACE.Releng.Product/target/products/`.
 
 In the Eclipse IDE (Eclipse for RCP and RAP Developers), import the projects, open
 `TRACE.Releng/TRACE.target` and click *Set as Active Target Platform*.
+
+## Licence
+
+Copyright or © or Copr. Institut des Sciences du Mouvement (CNRS & Aix Marseille Université).
+
+TRACE is governed by the [CeCILL-B](http://www.cecill.info) license under French law, like
+[DOCoMETRe](https://github.com/fbuloup/DOCoMETRe) : see the `LICENCE` file.
+
+Third-party libraries keep their own licenses : `TRACE.Bench/libs/VciJava.jar` (HMS Industrial
+Networks / IXXAT, distributed with the IXXAT VCI driver) and `TRACE.Bench/libs/jssc-2.8.0.jar`
+(JSSC, LGPL 3).

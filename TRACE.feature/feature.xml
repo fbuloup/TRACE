@@ -9,6 +9,14 @@
       TRACE - Transmission of Real-time Acquisitions over CAN &amp; EIA-485
    </description>
 
+   <copyright>
+      Copyright or © or Copr. Institut des Sciences du Mouvement (CNRS &amp; Aix Marseille Université)
+   </copyright>
+
+   <license url="http://www.cecill.info/licences/Licence_CeCILL-B_V1-en.html">
+      This software is governed by the CeCILL-B license under French law and abiding by the rules of distribution of free software. See http://www.cecill.info.
+   </license>
+
    <plugin
          id="fr.univamu.ism.trace.core"
          version="0.0.0"/>

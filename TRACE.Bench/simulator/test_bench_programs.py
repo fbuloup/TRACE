@@ -1,3 +1,9 @@
+# Copyright or (c) or Copr. Institut des Sciences du Mouvement (CNRS & Aix Marseille Universite)
+# This software is governed by the CeCILL-B license under French law (see the LICENCE file
+# at the root of the repository or http://www.cecill.info).
+# Contributors:
+#  - Frank Buloup - frank.buloup@univ-amu.fr - initial API and implementation [08/12/2026]
+
 """
 Runs the ADbasic bench programs in adbasic_sim against simulated hardware.
 

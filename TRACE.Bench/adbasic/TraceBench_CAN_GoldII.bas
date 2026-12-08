@@ -1,3 +1,9 @@
+REM Copyright or (c) or Copr. Institut des Sciences du Mouvement (CNRS & Aix Marseille Universite)
+REM This software is governed by the CeCILL-B license under French law (see the LICENCE file
+REM at the root of the repository or http://www.cecill.info).
+REM Contributors:
+REM  - Frank Buloup - frank.buloup@univ-amu.fr - initial API and implementation [08/12/2026]
+REM
 REM =============================================================================
 REM TRACE - Step 0 bench : CAN reception on ADwin Gold II with the CAN option (main T11 processor only)
 REM Sender : java -jar trace-bench.jar can --ids <NB_OBJECTS> --base-id <BASE_ID> --rate <Hz>
