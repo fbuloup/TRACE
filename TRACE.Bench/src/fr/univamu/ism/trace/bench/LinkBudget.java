@@ -1,0 +1,59 @@
+package fr.univamu.ism.trace.bench;
+
+import java.util.Locale;
+
+/** Theoretical load of the CAN bus or of the RS485 line, and minimal ADwin process frequency. */
+public final class LinkBudget {
+
+	/** Input FIFO of the TL16C754 UART of the ADwin Gold II (bytes). */
+	public static final int UART_FIFO_SIZE = 64;
+	/** Start bit + 8 data bits + stop bit. */
+	public static final int BITS_PER_BYTE = 10;
+
+	private LinkBudget() {
+	}
+
+	/** CAN bus load (0..1) in the worst case (bit stuffing), for {@code framesPerSecond} frames of 8 bytes. */
+	public static double canLoad(double framesPerSecond, int bitrate) {
+		return framesPerSecond * CanBenchFrame.WORST_CASE_BITS / bitrate;
+	}
+
+	/** RS485 line load (0..1) for {@code bytesPerSecond}. */
+	public static double rs485Load(double bytesPerSecond, int baud) {
+		return bytesPerSecond * BITS_PER_BYTE / baud;
+	}
+
+	/** Time to fill the 64 bytes UART input FIFO at full line speed (seconds). */
+	public static double uartFifoFillTime(int baud) {
+		return (double) UART_FIFO_SIZE * BITS_PER_BYTE / baud;
+	}
+
+	/**
+	 * Minimal ADwin process frequency (Hz) so that the UART input FIFO never overflows, even when the
+	 * sender writes back-to-back bytes at full line speed. A 2x safety margin is applied.
+	 */
+	public static double minimalRs485ProcessFrequency(int baud) {
+		return 2.0 / uartFifoFillTime(baud);
+	}
+
+	public static String describeCan(int framesPerPeriod, double periodsPerSecond, int bitrate) {
+		double fps = framesPerPeriod * periodsPerSecond;
+		double load = canLoad(fps, bitrate);
+		double best = fps * CanBenchFrame.BEST_CASE_BITS / bitrate;
+		return String.format(Locale.ROOT,
+				"CAN : %d frame(s) x %.1f Hz = %.0f frames/s at %d bit/s -> bus load %.1f %% (worst case) / %.1f %% (no stuffing)%s",
+				framesPerPeriod, periodsPerSecond, fps, bitrate, 100 * load, 100 * best,
+				load > 1 ? "  ** IMPOSSIBLE **" : load > 0.7 ? "  ** above 70 %, risky **" : "");
+	}
+
+	public static String describeRs485(int packetsPerPeriod, int payload, double periodsPerSecond, int baud) {
+		double bytesPerSecond = packetsPerPeriod * Rs485BenchPacket.size(payload) * periodsPerSecond;
+		double load = rs485Load(bytesPerSecond, baud);
+		return String.format(Locale.ROOT,
+				"RS485 : %d packet(s) of %d bytes x %.1f Hz = %.0f bytes/s at %d baud -> line load %.1f %%%s%n"
+						+ "        64 bytes UART FIFO filled in %.0f us at full speed -> ADwin process frequency >= %.0f Hz (x2 margin)",
+				packetsPerPeriod, Rs485BenchPacket.size(payload), periodsPerSecond, bytesPerSecond, baud, 100 * load,
+				load > 1 ? "  ** IMPOSSIBLE **" : load > 0.7 ? "  ** above 70 %, risky **" : "",
+				1e6 * uartFifoFillTime(baud), minimalRs485ProcessFrequency(baud));
+	}
+}

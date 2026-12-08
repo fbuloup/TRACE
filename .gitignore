@@ -28,3 +28,8 @@ bin/
 target/
 .metadata/
 .tycho-consumer-pom.xml
+
+# Third-party libraries of the bench, built bench sender
+!TRACE.Bench/libs/*.jar
+TRACE.Bench/trace-bench.jar
+__pycache__/

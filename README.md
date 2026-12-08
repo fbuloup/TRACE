@@ -22,6 +22,7 @@ The stream is always read by the main ADwin processor (T11 on Gold II).
 | `fr.univamu.ism.trace.ui` | Eclipse RCP 3.x application (workbench advisors, perspective, views) |
 | `TRACE.feature` | Feature of the TRACE plug-ins |
 | `TRACE.Releng.Product` | Product definition and archives (Windows, Linux, macOS) |
+| `TRACE.Bench` | Step 0 hardware benches : ADbasic receivers, bench sender and ADbasic simulator (outside the Tycho build, see its README) |
 
 ## Build
 

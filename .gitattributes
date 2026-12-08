@@ -1,0 +1,4 @@
+# ADbasic sources and Windows scripts keep Windows line endings
+*.bas text eol=crlf
+*.bat text eol=crlf
+*.sh  text eol=lf
