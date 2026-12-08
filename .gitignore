@@ -25,7 +25,8 @@ replay_pid*
 
 # Eclipse / Tycho build output
 bin/
-target/
+/target/
+/*/target/
 .metadata/
 .tycho-consumer-pom.xml
 
