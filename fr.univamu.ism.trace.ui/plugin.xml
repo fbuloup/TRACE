@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+
+   <extension
+         id="application"
+         point="org.eclipse.core.runtime.applications">
+      <application>
+         <run
+               class="fr.univamu.ism.trace.ui.TraceApplication">
+         </run>
+      </application>
+   </extension>
+
+   <extension
+         id="product"
+         point="org.eclipse.core.runtime.products">
+      <product
+            application="fr.univamu.ism.trace.ui.application"
+            name="TRACE">
+         <property
+               name="appName"
+               value="TRACE">
+         </property>
+         <property
+               name="aboutText"
+               value="TRACE - Transmission of Real-time Acquisitions over CAN &amp; EIA-485&#x0A;&#x0A;Institut des Sciences du Mouvement.">
+         </property>
+      </product>
+   </extension>
+
+   <extension
+         point="org.eclipse.ui.perspectives">
+      <perspective
+            class="fr.univamu.ism.trace.ui.StreamingPerspective"
+            id="fr.univamu.ism.trace.ui.streamingPerspective"
+            name="Streaming">
+      </perspective>
+   </extension>
+
+   <extension
+         point="org.eclipse.ui.views">
+      <category
+            id="fr.univamu.ism.trace.ui.views"
+            name="TRACE">
+      </category>
+      <view
+            category="fr.univamu.ism.trace.ui.views"
+            class="fr.univamu.ism.trace.ui.views.ConfigurationView"
+            id="fr.univamu.ism.trace.ui.views.configuration"
+            name="Configuration"
+            restorable="true">
+      </view>
+      <view
+            category="fr.univamu.ism.trace.ui.views"
+            class="fr.univamu.ism.trace.ui.views.StatisticsView"
+            id="fr.univamu.ism.trace.ui.views.statistics"
+            name="Statistics"
+            restorable="true">
+      </view>
+   </extension>
+
+</plugin>

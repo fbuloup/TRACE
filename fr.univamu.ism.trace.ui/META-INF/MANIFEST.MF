@@ -1,0 +1,13 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: TRACE User Interface
+Bundle-SymbolicName: fr.univamu.ism.trace.ui;singleton:=true
+Bundle-Version: 1.0.0.qualifier
+Bundle-Vendor: ISM
+Bundle-Activator: fr.univamu.ism.trace.ui.Activator
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Bundle-ActivationPolicy: lazy
+Automatic-Module-Name: fr.univamu.ism.trace.ui
+Require-Bundle: org.eclipse.core.runtime,
+ org.eclipse.ui,
+ fr.univamu.ism.trace.core

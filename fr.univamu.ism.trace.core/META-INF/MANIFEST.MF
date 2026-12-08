@@ -1,0 +1,13 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: TRACE Core
+Bundle-SymbolicName: fr.univamu.ism.trace.core
+Bundle-Version: 1.0.0.qualifier
+Bundle-Vendor: ISM
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Automatic-Module-Name: fr.univamu.ism.trace.core
+Export-Package: fr.univamu.ism.trace.core.configuration,
+ fr.univamu.ism.trace.core.model,
+ fr.univamu.ism.trace.core.source,
+ fr.univamu.ism.trace.core.target,
+ fr.univamu.ism.trace.core.transport

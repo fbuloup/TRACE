@@ -1,0 +1,11 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: TRACE Core Tests
+Bundle-SymbolicName: fr.univamu.ism.trace.core.tests
+Bundle-Version: 1.0.0.qualifier
+Bundle-Vendor: ISM
+Fragment-Host: fr.univamu.ism.trace.core
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Automatic-Module-Name: fr.univamu.ism.trace.core.tests
+Import-Package: org.junit.jupiter.api;version="[5.0.0,6.0.0)",
+ org.junit.jupiter.api.function;version="[5.0.0,6.0.0)"
